@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary: teal-blue (신뢰/의료) */
+  --color-primary-50: #eef9f9;
+  --color-primary-100: #d5f1f1;
+  --color-primary-200: #aee3e3;
+  --color-primary-300: #7acece;
+  --color-primary-400: #44b2b2;
+  --color-primary-500: #2a9696;
+  --color-primary-600: #217a7a;
+  --color-primary-700: #1c6262;
+  --color-primary-800: #1a4f4f;
+  --color-primary-900: #193f3f;
+
+  /* Accent: coral-orange (CTA) */
+  --color-accent-50: #fff4f1;
+  --color-accent-100: #ffe6df;
+  --color-accent-200: #ffc9bb;
+  --color-accent-300: #ffa28a;
+  --color-accent-400: #ff7455;
+  --color-accent-500: #f54e2e;
+  --color-accent-600: #e2341a;
+  --color-accent-700: #bc2613;
+  --color-accent-800: #9b2215;
+  --color-accent-900: #811f17;
+
+  /* Neutral: warm gray */
+  --color-neutral-50: #f8f7f5;
+  --color-neutral-100: #f0ede9;
+  --color-neutral-200: #e1dbd4;
+  --color-neutral-300: #ccc3b9;
+  --color-neutral-400: #b3a698;
+  --color-neutral-500: #9a8d7e;
+  --color-neutral-600: #7d7167;
+  --color-neutral-700: #685e55;
+  --color-neutral-800: #564e47;
+  --color-neutral-900: #48413b;
+
+  /* Typography */
+  --font-sans: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #f8f7f5;
+  color: #48413b;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
