@@ -1,0 +1,186 @@
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const OUT = '/home/user/hermeaning/hermeaning-cards';
+
+const THEMES = {
+  ovu: { main: '#5E9B3A', light: '#E3F1D3', mid: '#A9D18A', name: '배란유도편', no: '①', dir: '01_배란유도편' },
+  ivf: { main: '#3E8FCB', light: '#DCEEFA', mid: '#9CCBEE', name: '시험관편', no: '②', dir: '02_시험관편' },
+};
+
+// **강조** -> theme color, !!경고!! -> coral
+function md(s) {
+  return s
+    .replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>')
+    .replace(/!!(.+?)!!/g, '<b class="warn">$1</b>');
+}
+
+const decks = {
+  ovu: [
+    { type: 'cover', title: '여보, 이제<br>같이 하자!', sub: '남편이 알아야 할<br>용어와 할 일' },
+    { title: '왜 남편도 알아야 해요?', lines: ['병원은 대부분 **아내 혼자** 가요.', '주사도, 기다림도 아내가 먼저 겪어요.', '남편이 알면 → **대화가 되고, 힘이 돼요.**'] },
+    { title: '남편이 먼저 할 일', lines: ['난임 원인의 절반 가까이는<br>**남성 쪽도 관련** 있어요.', '정자는 만들어지는 데 **약 3개월**!', '<span class="big">오늘 바꾼 습관 = 3개월 뒤 내 정자</span>'], mission: '정액검사 · 금주·금연 · 사우나 쉬기' },
+    { title: '배란유도가 뭐예요?', lines: ['약으로 **난자가 잘 자라서 나오도록**<br>도와주는 것이에요.', '임신준비에서 보통 **가장 먼저** 해요.'], flow: ['배란유도', '인공수정', '시험관'], mission: '우리가 지금 몇 단계인지 알기' },
+    { title: '이렇게 진행돼요', steps: ['생리 시작하고 며칠 뒤부터 **약 먹기**', '초음파로 난자가 자라는지 확인<br><small>(병원에 여러 번 가요)</small>', '다 자라면 **배란 주사** 맞기', '병원이 정해 준 날 **관계** 또는 **인공수정**'], mission: '병원 가는 날, 같이 캘린더에 넣기' },
+    { title: '약 먹으면 이럴 수 있어요', chips: ['얼굴 화끈', '두통', '감정 기복', '배 더부룩'], lines: ['쌍둥이 가능성이 조금 높아져요.', '<span class="big">예민해 보여도 <b class="hl">약 때문</b>일 수 있어요.</span>'], mission: '"괜찮아?" 한마디 먼저 하기' },
+    { title: '난포 & AMH', defs: [['난포', '난자가 들어 있는 **작은 주머니**<br>약 2cm쯤 되면 다 자란 거예요.'], ['AMH', '남은 **난자 수를 짐작하는 숫자**<br>숫자가 임신 성공을 정하진 않아요.']], mission: '숫자보다 "오늘 고생했어"가 먼저' },
+    { title: '타이밍(숙제)이 뭐예요?', lines: ['병원이 <b class="hl">"이날 관계하세요"</b><br>하고 날짜를 알려 주는 거예요.', '숙제처럼 느껴질 수 있어요. **둘 다 그래요.**', '그 뒤 약 2주는 결과를 기다리는 시간이에요.'], mission: '그날은 야근·술약속 미리 빼기' },
+    { title: '인공수정이 뭐예요?', lines: ['건강한 정자만 골라서<br>**자궁 안에 직접 넣어 주는** 시술이에요.', '남편도 그날 병원에서 **정자를 채취**해요.'], mission: '병원이 알려 준 금욕 기간 지키기<br><small>(보통 2~5일, 병원마다 달라요)</small>' },
+    { type: 'check', items: ['정액검사 받기', '술·담배 줄이기', '병원 일정 같이 보기', '타이밍 날 일정 비우기', '"고생했어" 매일 말하기'], next: '2편 시험관편도 함께 보기' },
+  ],
+  ivf: [
+    { type: 'cover', title: '여보, 이제<br>같이 하자!', sub: '남편이 알아야 할<br>용어와 할 일' },
+    { title: '시험관, 한눈에 보기', steps: ['주사로 **난자 여러 개** 키우기', '난자 꺼내기 <small>(채취)</small>', '정자와 만나게 하기 <small>(수정)</small>', '며칠 키운 뒤 자궁에 넣기 <small>(이식)</small>', '**피검사**로 결과 확인'], mission: '이 다섯 단계만 기억하기' },
+    { title: '과배란 주사', lines: ['**난자를 한 번에 여러 개** 키우는 주사예요.<br>매일 맞아요.'], warn: '배가 갑자기 많이 불러 오거나,<br>숨이 차거나, 소변이 줄면<br>→ <b>바로 병원에 전화!</b>', mission: '주사, 직접 놔 주기' },
+    { title: '주사가 하나 더 있어요', defs: [['조기배란<br>억제 주사', '난자가 **먼저 나가 버리지 않게**<br>막는 주사'], ['트리거<br>주사', '난자를 **마지막으로 다 키우는** 주사<br><b class="warn">정해진 시간에 딱 맞춰!</b>']], mission: '트리거 시간, 남편 폰에도 알람 맞추기' },
+    { title: '채취하는 날', lines: ['아내는 **수면마취**를 하고 난자를 꺼내요.', '남편은 같은 날 **정자를 채취**해요.'], mission: '연차 내기 · 운전은 남편 · 저녁도 남편' },
+    { title: '3일 배아 & 5일 배아', lines: ['배아 = 난자와 정자가 만나<br>**자라기 시작한 것**'], defs: [['3일 배아', '세포 **약 8개**'], ['5일 배아<br><small>(배반포)</small>', '**더 많이 자란** 상태']], after: '매일 수가 줄 수 있어요. <b class="hl">정상이에요.</b>', mission: '배아 연락, 같이 받기' },
+    { title: '배아 등급 & PGT', defs: [['등급', '숫자 + 알파벳 <small>(예: 4AA)</small><br>높으면 좋지만,<br>**낮아도 임신될 수 있어요.**'], ['PGT', '넣기 전 **염색체를 확인하는 검사**<br>할지 말지는 병원과 상담해요.']], mission: '상담 자리에 같이 들어가기' },
+    { title: '신선이식 vs 동결이식', vs: [['신선이식', '채취하고<br><b>바로</b> 넣기'], ['동결이식', '얼려 뒀다가<br><b>몸이 회복된 뒤</b> 넣기']], after: '신선이식이 취소돼도 <b class="hl">실패가 아니에요.</b><br>아내 몸을 지키려는 거예요.', mission: '이식 날에도 같이 가기' },
+    { title: '이식 후 기다리는 시간', lines: ['약 10일 뒤 **피검사**로 결과를 확인해요.', '그동안 착상을 돕는 약을 계속 써요.', '<span class="big">이 기간은 <b class="hl">하루가 일주일</b> 같아요.</span>'], mission: '결과는 같이 듣기.<br>어떤 결과든 "우리"라고 말하기' },
+    { type: 'check', items: ['주사 같이 맞추기', '트리거 알람 맞추기', '채취·이식 날 연차 내기', '배아 연락 같이 받기', '결과는 같이 듣기'], closing: '임신준비는 둘이 같이 하는 거예요', next: '1편 배란유도편도 함께 보기' },
+  ],
+};
+
+const heartsSVG = (c) => `<svg class="hearts" width="170" height="120" viewBox="0 0 170 120" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 98 C20 74 8 56 14 38 C20 20 42 18 52 36 C62 18 86 20 90 40 C94 58 80 76 52 98 Z"/>
+<path d="M118 88 C96 72 88 60 92 47 C96 34 112 33 118 45 C125 33 141 35 144 48 C147 61 137 73 118 88 Z" stroke-dasharray="1 9"/>
+</svg>`;
+
+const checkSVG = (c) => `<svg width="44" height="44" viewBox="0 0 44 44"><rect x="3" y="3" width="38" height="38" rx="9" fill="none" stroke="${c}" stroke-width="4"/><path d="M12 23 L19 30 L33 14" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function header(t, i, total) {
+  return `<div class="top"><span class="brand">허미닝 임신준비 가이드</span><span class="tag">${t.name} ${i}/${total}</span></div>`;
+}
+
+function body(card, t, i) {
+  let h = '';
+  h += `<div class="num">${i - 1}</div>`;
+  h += `<h1><span class="mark">${card.title}</span></h1>`;
+  h += '<div class="content">';
+  if (card.chips) h += `<div class="chips">${card.chips.map(c => `<span>${c}</span>`).join('')}</div>`;
+  if (card.lines) h += card.lines.map(l => `<p>${md(l)}</p>`).join('');
+  if (card.flow) h += `<div class="flow">${card.flow.map((f, k) => `<span class="${k === 0 ? 'on' : ''}">${f}</span>`).join('<i>→</i>')}</div>`;
+  if (card.steps) h += `<ol class="steps">${card.steps.map((s, k) => `<li><em>${k + 1}</em><div>${md(s)}</div></li>`).join('')}</ol>`;
+  if (card.defs) h += `<div class="defs">${card.defs.map(([k, v]) => `<div class="def"><div class="k">${k}</div><div class="v">${md(v)}</div></div>`).join('')}</div>`;
+  if (card.vs) h += `<div class="vs">${card.vs.map(([k, v]) => `<div class="box"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('<div class="vsmark">vs</div>')}</div>`;
+  if (card.warn) h += `<div class="warnbox"><span class="bang">!</span><div>${card.warn}</div></div>`;
+  if (card.after) h += `<p class="after">${card.after}</p>`;
+  h += '</div>';
+  if (card.mission) h += `<div class="mission"><div class="mlabel">${checkSVG('#fff')}남편 미션</div><div class="mtext">${card.mission}</div></div>`;
+  return h;
+}
+
+function cover(card, t) {
+  return `<div class="cover">
+    <div class="cbrand">허미닝 임신준비 가이드 ${t.no}</div>
+    ${heartsSVG(t.main)}
+    <h1 class="ctitle">${card.title}</h1>
+    <div class="cpill">${t.name}</div>
+    <div class="csub">${card.sub}</div>
+    <div class="cta">남편에게 공유하기 💌</div>
+  </div>`;
+}
+
+function check(card, t) {
+  return `<h1 class="cktitle"><span class="mark">남편 체크리스트</span></h1>
+  <ul class="ck">${card.items.map(x => `<li>${checkSVG(t.main)}<span>${x}</span></li>`).join('')}</ul>
+  ${card.closing ? `<p class="closing">${card.closing} ♡</p>` : ''}
+  <div class="ckfoot"><span class="save">저장하기</span><span class="nextp">${card.next} →</span></div>`;
+}
+
+const css = (t) => `
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{font-family:'Gowun Dodum',sans-serif;word-break:keep-all;letter-spacing:-1px;color:#2B2B2B;background:#FFFDF7;position:relative;overflow:hidden}
+.page{position:absolute;inset:0;padding:70px 90px 80px;display:flex;flex-direction:column}
+.page::before{content:'';position:absolute;inset:28px;border:3px solid ${t.light};border-radius:36px;pointer-events:none}
+.top,h1,.num,.cbrand,.ctitle,.cpill,.cta,.mlabel,.def .k,.vs .k,.chips span,.flow,.steps em,.bang,.vsmark,.closing,.ckfoot,.foot,.big{font-family:'Gaegu',sans-serif;letter-spacing:-2px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:34px;font-weight:700;color:#8A8A8A}
+.tag{background:${t.light};color:${t.main};padding:6px 24px;border-radius:40px}
+.num{margin:46px auto 0;width:92px;height:92px;border:4px solid ${t.main};border-radius:50% 46% 52% 48%;transform:rotate(-6deg);display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:700;color:${t.main}}
+h1{text-align:center;font-size:90px;font-weight:700;margin-top:26px;line-height:1.15}
+.mark{background:linear-gradient(transparent 58%, ${t.mid}99 58%, ${t.mid}99 92%, transparent 92%);padding:0 10px}
+.content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px;text-align:center}
+.content p{font-size:50px;line-height:1.45}
+.def .k small{color:#fff;opacity:.85}
+.content small,.mtext small{font-size:.75em;color:#777}
+.big{font-size:64px;font-weight:700}
+.hl{color:${t.main}}
+.warn{color:#E0605E}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.chips span{font-size:50px;font-weight:700;background:${t.light};color:${t.main};padding:8px 30px;border-radius:40px;border:3px dashed ${t.mid}}
+.flow{display:flex;justify-content:center;align-items:center;gap:14px;font-size:50px;font-weight:700}
+.flow span{padding:10px 26px;border-radius:24px;background:#F1F1EC;color:#888}
+.flow span.on{background:${t.main};color:#fff}
+.flow i{font-style:normal;color:#AAA}
+.steps{list-style:none;text-align:left;display:flex;flex-direction:column;gap:22px}
+.steps li{display:flex;gap:24px;align-items:center;font-size:46px;line-height:1.35}
+.steps em{flex:none;font-style:normal;width:64px;height:64px;border-radius:50%;background:${t.main};color:#fff;font-weight:700;font-size:44px;display:flex;align-items:center;justify-content:center;margin-top:-2px}
+.defs{display:flex;flex-direction:column;gap:26px}
+.def{display:flex;align-items:center;gap:28px;background:#fff;border:3px solid ${t.light};border-radius:28px;padding:26px 30px;text-align:left}
+.def .k{flex:none;width:200px;text-align:center;font-size:46px;font-weight:700;color:#fff;background:${t.main};border-radius:20px;padding:12px 6px;line-height:1.1}
+.def .v{font-size:42px;line-height:1.45}
+.vs{display:flex;align-items:center;gap:20px}
+.vs .box{flex:1;background:#fff;border:3px solid ${t.light};border-radius:28px;padding:30px 16px}
+.vs .k{font-size:54px;font-weight:700;color:${t.main};margin-bottom:12px}
+.vs .v{font-size:42px;line-height:1.45}
+.vsmark{font-size:50px;font-weight:700;color:#E0605E}
+.warnbox{display:flex;gap:24px;align-items:center;text-align:left;background:#FDECEA;border-radius:28px;padding:28px 34px;font-size:42px;line-height:1.45}
+.bang{flex:none;width:70px;height:70px;border-radius:50%;background:#E0605E;color:#fff;font-weight:700;font-size:52px;display:flex;align-items:center;justify-content:center}
+.after{font-size:44px!important}
+.mission{background:${t.light};border-radius:32px;padding:28px 36px 30px;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px}
+.mlabel{display:flex;align-items:center;gap:10px;background:${t.main};color:#fff;font-weight:700;font-size:40px;padding:4px 26px 4px 14px;border-radius:30px}
+.mlabel svg{width:36px;height:36px}
+.mtext{font-size:46px;font-weight:700;text-align:center;line-height:1.3}
+.foot{position:absolute;bottom:44px;left:0;right:0;text-align:center;font-size:30px;color:#BBB;font-weight:700}
+/* cover */
+.cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cbrand{font-size:44px;font-weight:700;color:#888;border-bottom:3px solid ${t.mid};padding-bottom:6px}
+.hearts{margin:60px 0 10px}
+.ctitle{font-size:150px;line-height:1.1;margin-top:0}
+.cpill{margin-top:50px;font-size:68px;font-weight:700;color:#fff;background:${t.main};padding:8px 54px;border-radius:60px;transform:rotate(-2deg)}
+.csub{margin-top:40px;font-size:52px;line-height:1.4;color:#555}
+.cta{margin-top:70px;font-size:56px;font-weight:700;color:${t.main};border:4px dashed ${t.main};padding:14px 44px;border-radius:50px}
+/* checklist */
+.cktitle{margin-top:70px}
+.ck{list-style:none;margin:60px auto 0;display:flex;flex-direction:column;gap:30px}
+.ck li{display:flex;align-items:center;gap:24px;font-size:54px}
+.ck svg{width:58px;height:58px;flex:none}
+.closing{text-align:center;font-size:58px;font-weight:700;color:${t.main};margin-top:60px}
+.ckfoot{margin-top:auto;display:flex;justify-content:center;gap:24px;font-size:42px;font-weight:700}
+.save{background:${t.main};color:#fff;padding:12px 34px;border-radius:40px}
+.nextp{background:${t.light};color:${t.main};padding:12px 34px;border-radius:40px}
+`;
+
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
+  for (const key of Object.keys(decks)) {
+    const t = THEMES[key];
+    const dir = path.join(OUT, t.dir);
+    fs.mkdirSync(dir, { recursive: true });
+    const deck = decks[key];
+    for (let i = 0; i < deck.length; i++) {
+      const card = deck[i];
+      const n = i + 1;
+      let inner;
+      if (card.type === 'cover') inner = cover(card, t);
+      else if (card.type === 'check') inner = header(t, n, deck.length) + check(card, t);
+      else inner = header(t, n, deck.length) + body(card, t, n);
+      const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>${css(t)}</style></head><body><div class="page">${inner}</div><div class="foot">허미닝</div></body></html>`;
+      await page.setContent(html, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      const overflow = await page.evaluate(() => {
+        const p = document.querySelector('.page');
+        return [...p.querySelectorAll('*')].some(el => el.getBoundingClientRect().bottom > 1350 - 60);
+      });
+      if (overflow) console.log('OVERFLOW', key, n);
+      await page.screenshot({ path: path.join(dir, `${String(n).padStart(2, '0')}.png`) });
+    }
+  }
+  await browser.close();
+  console.log('done');
+})();
