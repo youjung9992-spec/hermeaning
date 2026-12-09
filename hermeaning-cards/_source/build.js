@@ -20,14 +20,19 @@ const decks = {
   ovu: [
     { type: 'cover', title: '여보, 이제<br>같이 하자!', sub: '남편이 알아야 할<br>용어와 할 일' },
     { title: '왜 남편도 알아야 해요?', lines: ['병원은 대부분 **아내 혼자** 가요.', '주사도, 기다림도 아내가 먼저 겪어요.', '남편이 알면 → **대화가 되고, 힘이 돼요.**'] },
-    { title: '남편이 먼저 할 일', lines: ['난임 원인의 절반 가까이는<br>**남성 쪽도 관련** 있어요.', '정자는 만들어지는 데 **약 3개월**!', '<span class="big">오늘 바꾼 습관 = 3개월 뒤 내 정자</span>'], mission: '정액검사 · 금주·금연 · 사우나 쉬기' },
+    { title: '남편이 먼저 할 일', lines: ['난임 원인의 절반 가까이는<br>**남성 쪽도 관련** 있어요.', '정자는 만들어지는 데 **약 3개월**!', '<span class="big">오늘 바꾼 습관 = 3개월 뒤 내 정자</span>'], mission: '정액검사 받기 · 금주·금연 시작하기' },
+    { title: '정자를 지키는 습관', defs: [['열 피하기', '사우나·뜨거운 반신욕<br>꽉 끼는 속옷 · 무릎 위 노트북'], ['오래<br>앉지 않기', '틈틈이 일어나서 **움직이기**'], ['보충제<br>확인', '**남성호르몬제·스테로이드 성분**은<br>정자를 크게 줄일 수 있어요']], mission: '먹고 있는 보충제, 병원에 보여 주기' },
     { title: '배란유도가 뭐예요?', lines: ['약으로 **난자가 잘 자라서 나오도록**<br>도와주는 것이에요.', '임신준비에서 보통 **가장 먼저** 해요.'], flow: ['배란유도', '인공수정', '시험관'], mission: '우리가 지금 몇 단계인지 알기' },
     { title: '이렇게 진행돼요', steps: ['생리 시작하고 며칠 뒤부터 **약 먹기**', '초음파로 난자가 자라는지 확인<br><small>(병원에 여러 번 가요)</small>', '다 자라면 **배란 주사** 맞기', '병원이 정해 준 날 **관계** 또는 **인공수정**'], mission: '병원 가는 날, 같이 캘린더에 넣기' },
     { title: '약 먹으면 이럴 수 있어요', chips: ['얼굴 화끈', '두통', '감정 기복', '배 더부룩'], lines: ['쌍둥이 가능성이 조금 높아져요.', '<span class="big">예민해 보여도 <b class="hl">약 때문</b>일 수 있어요.</span>'], mission: '"괜찮아?" 한마디 먼저 하기' },
     { title: '난포 & AMH', defs: [['난포', '난자가 들어 있는 **작은 주머니**<br>약 2cm쯤 되면 다 자란 거예요.'], ['AMH', '남은 **난자 수를 짐작하는 숫자**<br>숫자가 임신 성공을 정하진 않아요.']], mission: '숫자보다 "오늘 고생했어"가 먼저' },
-    { title: '타이밍(숙제)이 뭐예요?', lines: ['병원이 <b class="hl">"이날 관계하세요"</b><br>하고 날짜를 알려 주는 거예요.', '숙제처럼 느껴질 수 있어요. **둘 다 그래요.**', '그 뒤 약 2주는 결과를 기다리는 시간이에요.'], mission: '그날은 야근·술약속 미리 빼기' },
+    { title: '배란 테스트기', lines: ['소변으로 **배란이 다가오는지**<br>확인하는 테스트기예요.', '진한 두 줄이 나오면<br>보통 **1~2일 안에** 배란돼요.'], mission: '테스트기 결과, 사진으로 같이 공유받기' },
+    { title: '타이밍(숙제)이 뭐예요?', lines: ['병원이 <b class="hl">"이날 관계하세요"</b><br>하고 날짜를 알려 주는 거예요.'], vs: [['정자', '몸속에서<br><b>최대 약 5일</b>'], ['난자', '배란 후<br><b>약 하루</b>']], after: '그래서 배란일 당일보다<br><b class="hl">그 전 며칠</b>이 더 중요해요.', mission: '그 주는 야근·술약속 미리 빼기' },
+    { title: '모아 두면 더 좋다?', lines: ['<span class="big">오히려 <b class="hl">반대</b>예요!</span>', '너무 오래 참으면<br>**정자 움직임이 떨어질** 수 있어요.', '배란기 전후에는 **1~2일 간격**이 좋아요.'], mission: '배란일 앞두고 일부러 참지 않기<br><small>(인공수정 전 금욕 기간은 병원 안내를 따라요)</small>' },
     { title: '인공수정이 뭐예요?', lines: ['건강한 정자만 골라서<br>**자궁 안에 직접 넣어 주는** 시술이에요.', '남편도 그날 병원에서 **정자를 채취**해요.'], mission: '병원이 알려 준 금욕 기간 지키기<br><small>(보통 2~5일, 병원마다 달라요)</small>' },
-    { type: 'check', items: ['정액검사 받기', '술·담배 줄이기', '병원 일정 같이 보기', '타이밍 날 일정 비우기', '"고생했어" 매일 말하기'], next: '2편 시험관편도 함께 보기' },
+    { title: '생리가 시작된 날', lines: ['이번 주기에는 임신이 되지 않았다는 뜻이에요.', '아내에게는 **한 달 중 가장 힘든 날**일 수 있어요.', '<span class="big">실패한 날이 아니라<br><b class="hl">다음 주기 1일차</b>예요.</span>'], mission: '그날은 먼저 안아 주기 ·<br>다음 병원 날짜는 남편이 챙기기' },
+    { type: 'check', items: ['정액검사 받기', '금주·금연, 보충제 확인', '병원 일정 같이 보기', '배란기엔 일정 비우기', '일부러 참지 않기', '생리 시작한 날, 먼저 안아 주기', '"고생했어" 매일 말하기'], next: '다음 편: 시험관편' },
+    { type: 'next', title: '언제 다음 단계로 가나요?', lines: ['배란유도를 몇 번 시도해 보고,<br>결과에 따라 **인공수정이나 시험관**을 상담해요.', '<small>몇 번 시도할지는 나이·원인에 따라 달라요.</small>'], preview: ['과배란 주사', '난자 채취', '3일·5일 배아', '신선·동결이식'] },
   ],
   ivf: [
     { type: 'cover', title: '여보, 이제<br>같이 하자!', sub: '남편이 알아야 할<br>용어와 할 일' },
@@ -90,6 +95,18 @@ function check(card, t) {
   <div class="ckfoot"><span class="save">저장하기</span><span class="nextp">${card.next} →</span></div>`;
 }
 
+function nextCard(card, t) {
+  return `<div class="num">?</div><h1><span class="mark">${card.title}</span></h1>
+  <div class="nxq">${card.lines.map(l => `<p>${md(l)}</p>`).join('')}</div>
+  <div class="nx">
+    <div class="nxtag">NEXT</div>
+    <div class="nxtitle">다음 편은 <b>시험관편</b></div>
+    <div class="nxlist">${card.preview.map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="nxsub">남편이 알아야 할 시험관 용어와 할 일</div>
+  </div>
+  <div class="nxcta">팔로우하고 다음 편 함께 보기 →</div>`;
+}
+
 const css = (t) => `
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
@@ -136,6 +153,16 @@ h1{text-align:center;font-size:76px;font-weight:900;margin-top:26px;line-height:
 .mlabel svg{width:36px;height:36px}
 .mtext{font-size:40px;font-weight:700;text-align:center;line-height:1.3}
 .foot{position:absolute;bottom:44px;left:0;right:0;text-align:center;font-size:28px;color:#999;font-weight:700}
+.nxq{text-align:center;margin-top:34px}
+.nxq p{font-size:40px;line-height:1.5;font-weight:500;margin-bottom:6px}
+.nxq small{font-size:30px;color:#888}
+.nx{margin-top:44px;background:${t.main};color:#fff;border-radius:40px;padding:44px 40px 46px;text-align:center;position:relative}
+.nxtag{display:inline-block;background:#fff;color:${t.main};font-weight:900;font-size:34px;letter-spacing:2px;padding:4px 26px;border-radius:30px}
+.nxtitle{font-size:72px;font-weight:900;margin-top:18px;letter-spacing:-2px}
+.nxlist{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px}
+.nxlist span{background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.7);font-size:34px;font-weight:700;padding:6px 22px;border-radius:30px}
+.nxsub{margin-top:24px;font-size:34px;font-weight:500;opacity:.95}
+.nxcta{margin:auto auto 0;font-size:38px;font-weight:900;color:${t.main};border:4px solid ${t.main};padding:12px 40px;border-radius:50px}
 /* cover */
 .cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .cbrand{font-size:36px;font-weight:700;color:#888;border-bottom:3px solid ${t.mid};padding-bottom:6px}
@@ -146,13 +173,13 @@ h1{text-align:center;font-size:76px;font-weight:900;margin-top:26px;line-height:
 .cta{margin-top:70px;font-size:42px;font-weight:700;color:${t.main};border:4px dashed ${t.main};padding:14px 44px;border-radius:50px}
 /* checklist */
 .cktitle{margin-top:70px}
-.ck{list-style:none;margin:60px auto 0;display:flex;flex-direction:column;gap:30px}
+.ck{list-style:none;margin:50px auto 0;display:flex;flex-direction:column;gap:24px}
 .ck li{display:flex;align-items:center;gap:24px;font-size:46px;font-weight:700}
 .ck svg{width:58px;height:58px;flex:none}
 .closing{text-align:center;font-size:46px;font-weight:700;color:${t.main};margin-top:60px}
 .ckfoot{margin-top:auto;display:flex;justify-content:center;gap:24px;font-size:34px;font-weight:700}
 .save{background:${t.main};color:#fff;padding:12px 34px;border-radius:40px}
-.nextp{background:${t.light};color:${t.main};padding:12px 34px;border-radius:40px}
+.nextp{background:${t.light};color:${t.main};padding:12px 34px;border-radius:40px;font-weight:900}
 `;
 
 (async () => {
@@ -169,6 +196,7 @@ h1{text-align:center;font-size:76px;font-weight:900;margin-top:26px;line-height:
       let inner;
       if (card.type === 'cover') inner = cover(card, t);
       else if (card.type === 'check') inner = header(t, n, deck.length) + check(card, t);
+      else if (card.type === 'next') inner = header(t, n, deck.length) + nextCard(card, t);
       else inner = header(t, n, deck.length) + body(card, t, n);
       const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>${css(t)}</style></head><body><div class="page">${inner}</div><div class="foot">@her.meaning 허미닝</div></body></html>`;
       await page.setContent(html, { waitUntil: 'networkidle' });
