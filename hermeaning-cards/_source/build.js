@@ -49,7 +49,7 @@ const decks = {
     { title: '신선이식 vs 동결이식', vs: [['신선이식', '채취하고<br><b>바로</b> 넣기'], ['동결이식', '얼려 뒀다가<br><b>몸이 회복된 뒤</b> 넣기']], after: '신선이식이 취소돼도 <b class="hl">실패가 아니에요.</b><br>아내 몸을 지키려는 거예요.', mission: '이식 날에도 같이 가기' },
     { title: '이식 후엔 누워만 있어야?', lines: ['<span class="big"><b class="hl">아니에요!</b></span>', '무리한 운동만 피하면<br>**평소처럼 지내도** 괜찮아요.', '착상을 돕는 **황체호르몬**<br><small>(질정·주사)</small>은 빠뜨리지 않아요.'], mission: '약 시간 같이 챙기기 ·<br>무거운 짐은 남편이 들기' },
     { title: '결과를 기다리는 시간', lines: ['이식 후 **약 10일** 뒤<br>**피검사**로 결과를 확인해요.', '<span class="big">이 기간은 <b class="hl">하루가 일주일</b> 같아요.</span>', '결과가 아니어도 <b class="hl">끝이 아니에요.</b><br>남은 배아나 다음 차수를 같이 상담해요.'], mission: '결과는 같이 듣기.<br>어떤 결과든 "우리"라고 말하기' },
-    { type: 'check', items: ['첫 상담·동의서 같이 가기', '주사 알람 같이 맞추기', '주사, 직접 놔 주기', '트리거 시간 이중 체크', '채취·이식 날 연차 내기', '배아 연락 같이 받기', '결과는 같이 듣기'], closing: '임신준비는 둘이 같이 하는 거예요', next: '1편 배란유도편도 보기' },
+    { type: 'check', items: ['첫 상담·동의서 같이 가기', '주사 알람 같이 맞추기', '주사, 직접 놔 주기', '트리거 시간 이중 체크', '채취·이식 날 연차 내기', '배아 연락 같이 받기', '결과는 같이 듣기'], closing: '임신준비는 둘이 같이 하는 거예요', nextTopic: '임신준비 영양제편', preview: ['아내 영양제', '남편 영양제', '언제부터 먹을까?', '꼭 필요한 것 vs 아닌 것'] },
   ],
 };
 
@@ -95,10 +95,10 @@ function cover(card, t) {
 }
 
 function check(card, t) {
-  return `<h1 class="cktitle"><span class="mark">남편 체크리스트</span></h1>
+  return `<div class="${card.nextTopic ? 'cmp' : ''}" style="display:contents"><h1 class="cktitle"><span class="mark">남편 체크리스트</span></h1>
   <ul class="ck">${card.items.map(x => `<li>${checkSVG(t.main)}<span>${x}</span></li>`).join('')}</ul>
   ${card.closing ? `<p class="closing">${card.closing} ♡</p>` : ''}
-  <div class="ckfoot"><span class="save">저장하기</span><span class="nextp">${card.next} →</span></div>`;
+  ${card.nextTopic ? `<div class="nx nxs"><div class="nxtag">NEXT</div><div class="nxtitle">다음 편은 <b>${card.nextTopic}</b></div><div class="nxlist">${card.preview.map(x => `<span>${x}</span>`).join('')}</div><div class="nxsub">팔로우하고 다음 편 함께 보기 →</div></div>` : `<div class="ckfoot"><span class="save">저장하기</span><span class="nextp">${card.next} →</span></div>`}</div>`;
 }
 
 function nextCard(card, t) {
@@ -175,6 +175,17 @@ h1{text-align:center;font-size:76px;font-weight:900;margin-top:26px;line-height:
 .bl li{display:flex;align-items:center;gap:16px;font-size:36px;font-weight:500}
 .bl li svg{width:38px;height:38px;flex:none}
 .bl small{font-size:.8em;color:#888}
+.nxs{margin-top:auto;margin-bottom:30px;padding:28px 30px 30px}
+.nxs .nxtitle{font-size:54px;margin-top:12px}
+.nxs .nxlist{margin-top:18px;gap:10px}
+.nxs .nxlist span{font-size:30px}
+.nxs .nxsub{margin-top:16px;font-size:32px;font-weight:700}
+.cmp .cktitle{margin-top:36px;font-size:66px}
+.cmp .ck{margin-top:30px;gap:14px}
+.cmp .ck li{font-size:38px}
+.cmp .ck svg{width:44px;height:44px}
+.cmp .closing{font-size:36px;margin-top:26px}
+.cmp .nxs{margin-bottom:40px}
 /* cover */
 .cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .cbrand{font-size:36px;font-weight:700;color:#888;border-bottom:3px solid ${t.mid};padding-bottom:6px}
