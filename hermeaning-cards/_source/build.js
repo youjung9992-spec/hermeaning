@@ -44,8 +44,8 @@ const decks = {
     { title: '이런 신호는 바로 병원', lines: ['주사 때문에 난소가 너무 커지는<br>**난소과자극증후군**이 생길 수 있어요.'], warn: '배가 갑자기 많이 불러 옴<br>숨이 참 · 소변이 확 줄어듦<br>하루 이틀 새 체중이 급히 늚', after: '이럴 땐 <b class="warn">참지 말고 바로 병원에 연락</b>해요.', mission: '아내 상태, 매일 같이 체크하기' },
     { title: '채취하는 날', lines: ['아내는 **수면마취**를 하고 난자를 꺼내요.', '남편은 같은 날 **정자를 채취**해요.', '채취 후 며칠은 배가 더부룩하고<br>**쉬어야** 해요.'], mission: '연차 내기 · 운전은 남편 ·<br>그날 집안일은 전부 남편' },
     { title: '수정은 이렇게 해요', defs: [['체외수정', '난자 주변에 정자를 두고<br>**스스로 만나게** 해요.'], ['미세수정<br><small>(ICSI)</small>', '정자 **하나를 골라 난자에 직접**<br>넣어요. 정자 수가 적을 때 써요.']], after: '어떤 방법이 맞는지는 <b class="hl">병원이 정해요.</b>', mission: '정액검사 결과, 같이 설명 듣기' },
-    { title: '3일 배아 & 5일 배아', lines: ['배아 = 난자와 정자가 만나<br>**자라기 시작한 것**'], defs: [['3일 배아', '세포 **약 8개**'], ['5일 배아<br><small>(배반포)</small>', '**더 많이 자란** 상태']], after: '매일 수가 줄 수 있어요. <b class="hl">정상이에요.</b>', mission: '배아 연락, 같이 받기' },
-    { title: '배아 등급 & PGT', defs: [['등급', '숫자 + 알파벳 <small>(예: 4AA)</small><br>높으면 좋지만,<br>**낮아도 임신될 수 있어요.**'], ['PGT', '넣기 전 **염색체를 확인하는 검사**<br>할지 말지는 병원과 상담해요.']], mission: '상담 자리에 같이 들어가기' },
+    { title: '3일 배아 & 5일 배아', lines: ['배아 = 난자와 정자가 만나<br>**자라기 시작한 것**'], defs: [['3일 배아', '세포 **약 8개**'], ['5일 배아<br><small>(배반포)</small>', '**더 많이 자란** 상태']], after: '매일 수가 줄 수 있어요. <b class="hl">정상이에요.</b><br><small>등급(예: 4AA)이 낮아도 임신될 수 있어요.</small>', mission: '배아 연락, 같이 받기' },
+    { title: 'PGT 검사가 뭐예요?', lines: ['이식 전에 배아의 **염색체를 확인하는 검사**예요.', '<span class="big">모두 하는 게 아니라 <b class="hl">선택</b>이에요.</span>'], bulletsTitle: '이럴 때 주로 고려해요', bullets: ['유산을 **여러 번** 겪었을 때', '아내 나이가 **많을 때** <small>(고령)</small>', '이식을 여러 번 해도 **착상이 안 될 때**', '부부에게 **유전 질환**이 있을 때'], after: '정상이어도 임신이 보장되진 않아요.<br>비용·가능 여부는 <b class="hl">병원과 상담</b>해요.', mission: '할지 말지, 상담 자리에 같이 들어가기' },
     { title: '신선이식 vs 동결이식', vs: [['신선이식', '채취하고<br><b>바로</b> 넣기'], ['동결이식', '얼려 뒀다가<br><b>몸이 회복된 뒤</b> 넣기']], after: '신선이식이 취소돼도 <b class="hl">실패가 아니에요.</b><br>아내 몸을 지키려는 거예요.', mission: '이식 날에도 같이 가기' },
     { title: '이식 후엔 누워만 있어야?', lines: ['<span class="big"><b class="hl">아니에요!</b></span>', '무리한 운동만 피하면<br>**평소처럼 지내도** 괜찮아요.', '착상을 돕는 **황체호르몬**<br><small>(질정·주사)</small>은 빠뜨리지 않아요.'], mission: '약 시간 같이 챙기기 ·<br>무거운 짐은 남편이 들기' },
     { title: '결과를 기다리는 시간', lines: ['이식 후 **약 10일** 뒤<br>**피검사**로 결과를 확인해요.', '<span class="big">이 기간은 <b class="hl">하루가 일주일</b> 같아요.</span>', '결과가 아니어도 <b class="hl">끝이 아니에요.</b><br>남은 배아나 다음 차수를 같이 상담해요.'], mission: '결과는 같이 듣기.<br>어떤 결과든 "우리"라고 말하기' },
@@ -75,6 +75,7 @@ function body(card, t, i) {
   if (card.steps) h += `<ol class="steps">${card.steps.map((s, k) => `<li><em>${k + 1}</em><div>${md(s)}</div></li>`).join('')}</ol>`;
   if (card.defs) h += `<div class="defs">${card.defs.map(([k, v]) => `<div class="def"><div class="k">${k}</div><div class="v">${md(v)}</div></div>`).join('')}</div>`;
   if (card.vs) h += `<div class="vs">${card.vs.map(([k, v]) => `<div class="box"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('<div class="vsmark">vs</div>')}</div>`;
+  if (card.bullets) h += `<div class="bl"><div class="blt">${card.bulletsTitle}</div><ul>${card.bullets.map(x => `<li>${checkSVG(t.main)}<span>${md(x)}</span></li>`).join('')}</ul></div>`;
   if (card.warn) h += `<div class="warnbox"><span class="bang">!</span><div>${card.warn}</div></div>`;
   if (card.after) h += `<p class="after">${card.after}</p>`;
   h += '</div>';
@@ -168,6 +169,12 @@ h1{text-align:center;font-size:76px;font-weight:900;margin-top:26px;line-height:
 .nxlist span{background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.7);font-size:34px;font-weight:700;padding:6px 22px;border-radius:30px}
 .nxsub{margin-top:24px;font-size:34px;font-weight:500;opacity:.95}
 .nxcta{margin:auto auto 0;font-size:38px;font-weight:900;color:${t.main};border:4px solid ${t.main};padding:12px 40px;border-radius:50px}
+.bl{background:${t.light};border-radius:28px;padding:24px 34px 28px;text-align:left}
+.blt{font-size:32px;font-weight:900;color:${t.main};margin-bottom:12px;text-align:center}
+.bl ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.bl li{display:flex;align-items:center;gap:16px;font-size:36px;font-weight:500}
+.bl li svg{width:38px;height:38px;flex:none}
+.bl small{font-size:.8em;color:#888}
 /* cover */
 .cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .cbrand{font-size:36px;font-weight:700;color:#888;border-bottom:3px solid ${t.mid};padding-bottom:6px}
