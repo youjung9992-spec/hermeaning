@@ -55,15 +55,14 @@ const decks = {
   sup: [
     { type: 'qcover' },
     { type: 'quiz', q: 1, title: '엽산을 고를 때', opts: ['일반 엽산은 별로', '둘 다 OK,<br>꾸준함이 먼저'], ans: 1, lines: ['한국인 약 6명 중 1명은 엽산 전환 효소<br>기능이 낮은 **TT형**이에요.', '하지만 **일반 엽산으로도** 혈중 엽산은<br>충분히 올라가요.', '공식 권고도 **일반 엽산 400mcg**.<br>활성형은 원하면 고르는 선택지예요.'] },
-    { type: 'quiz', q: 2, title: '엽산을 시작할 때', opts: ['임신 전부터<br>미리', '임신 확인 후'], ans: 0, lines: ['태아 신경관은 **임신을 알아차릴 무렵**<br>이미 만들어지고 있어요.', '**최소 1개월, 가능하면 3개월 전**부터<br>시작해요.'] },
+    { type: 'quiz', q: 2, title: '엽산을 시작할 때', opts: ['임신 전부터<br>미리', '임신 확인 후'], ans: 0, lines: ['태아 신경관은 **임신을 알아차릴 무렵**<br>이미 만들어지고 있어요.', '**최소 1개월, 가능하면 3개월 전**부터<br>시작해요.', '<b class="hl">부부가 함께</b> 먹기 시작하면<br>잊지 않고 꾸준히 챙기기 쉬워요.'] },
     { type: 'quiz', q: 3, title: '엽산 용량을 정할 때', opts: ['많을수록 좋다', '필요한 만큼'], ans: 1, lines: ['기본은 **하루 400mcg**이에요.<br>많이 먹는다고 더 좋은 게 아니에요.', '이전에 신경관결손 아기를 임신했던 경우 등<br>**고위험군**은 진료 후 처방 용량을 따라요.'] },
     { type: 'quiz', q: 4, title: '비타민A를 확인할 때', opts: ['베타카로틴', '레티놀 고함량'], ans: 0, lines: ['레티놀을 과하게 먹으면<br>**태아 기형 위험**이 있어요.', '필요한 만큼만 바뀌는 **베타카로틴**인지<br>라벨을 확인해요.'] },
     { type: 'quiz', q: 5, title: '비타민D를 먹을 때', opts: ['무조건 고함량', '검사 먼저'], ans: 1, lines: ['**혈액검사**로 내 수치를 알고<br>용량을 정해요.', '지용성이라 **지방이 있는 식사와 함께**<br>먹으면 흡수에 좋아요.'] },
-    { type: 'quiz', q: 6, title: '다낭성난소증후군일 때', opts: ['이노시톨 상담', '남들 따라 먹기'], ans: 0, lines: ['이노시톨은 **인슐린 작용**에 관여해<br>고려해 볼 수 있어요.', '근거는 아직 제한적이라<br>**내 상태를 보고** 결정해요.'] },
+    { type: 'quiz', q: 6, title: '다낭성난소증후군일 때', opts: ['이노시톨 상담', '남들 따라 먹기'], ans: 0, lines: ['이노시톨은 **인슐린 작용**에 관여해<br>고려해 볼 수 있어요.', '**내 상태에 맞는지** 의료진과<br>상담 후 결정해요.'] },
     { type: 'quiz', q: 7, title: '코큐텐을 고민할 때', opts: ['누구나 필수', '내 상황 따라'], ans: 1, lines: ['세포의 에너지 공장인<br>**미토콘드리아**에 필요한 성분이에요.', '**난소기능 저하**로 시험관을 준비한다면<br>상담 후 고려해요.'] },
     { type: 'quiz', q: 8, title: 'DHEA 후기를 봤을 때', opts: ['주치의 상담', '일단 직구'], ans: 0, lines: ['DHEA는 몸에서 **남성호르몬 등으로**<br>**바뀌는** 호르몬 성분이에요.', '효과 근거도 부족해서<br>**임의 복용은 피해요.**'] },
-    { type: 'quiz', q: 9, husband: true, title: '남편 영양제를 고를 때', opts: ['비싼 항산화제', '생활습관 먼저'], ans: 1, lines: ['남성 영양제는 연구 결과가 **엇갈려요.**', '엽산·아연을 6개월 먹은 대규모 연구에서도<br>정자 질·출산율이 **좋아지지 않았어요.**<br><small>(2020년, JAMA)</small>', '**금연·절주·체중 관리**가 먼저예요.'] },
-    { type: 'quiz', q: 10, husband: true, title: '남편이 헬스 보충제를 먹는다면', opts: ['성분 확인', '그대로 먹기'], ans: 0, lines: ['**남성호르몬·스테로이드** 성분은<br>정자를 크게 줄일 수 있어요.', '먹고 있는 보충제는<br>**병원에 보여 주고** 확인해요.'] },
+    { type: 'quiz', q: 9, husband: true, title: '남편이 헬스 보충제를 먹는다면', opts: ['성분 확인', '그대로 먹기'], ans: 0, lines: ['**남성호르몬·스테로이드** 성분은<br>정자를 크게 줄일 수 있어요.', '<b class="hl">고환 온도를 올리는 운동</b>도 피해요.<br><small>오래 타는 자전거·스피닝 · 핫요가<br>운동 후 사우나 · 꽉 끼는 운동복</small>'] },
     { type: 'msg' },
     { type: 'qcta' },
   ],
@@ -114,7 +113,7 @@ function qcover(t) {
     <div class="cbrand">허미닝 임신준비 가이드 ${t.no}</div>
     ${heartsSVG(t.main)}
     <h1 class="ctitle qct">임신준비 영양제,<br>나는 고수일까?</h1>
-    <div class="cpill">10가지 상황 테스트</div>
+    <div class="cpill">9가지 상황 테스트</div>
     <div class="csub">A · B 중 하나를 골라 보세요<br><span class="hlc">남편이랑 같이</span> 풀면 더 좋아요</div>
     <div class="cta">남편에게 공유하기 💌</div>
   </div>`;
@@ -124,15 +123,15 @@ function msg(t) {
     <div class="mq">“</div>
     <h1 class="mbig">고수는<br><b>많이 먹는</b> 사람이 아니라,<br><span class="mark">왜 먹는지 아는</span> 사람</h1>
     <div class="recap"><div class="rt">오늘의 핵심 정리</div>
-      <ul>${['엽산 400mcg, 임신 전부터 꾸준히', '레티놀 고함량은 피하기', '비타민D는 검사 먼저', '호르몬 성분은 꼭 상담', '남편은 생활습관이 먼저'].map(x => `<li>${checkSVG(t.main)}<span>${x}</span></li>`).join('')}</ul></div>
+      <ul>${['엽산 400mcg, 임신 전부터 꾸준히', '레티놀 고함량은 피하기', '비타민D는 검사 먼저', '호르몬 성분은 꼭 상담', '남편은 보충제 성분·고환 온도 체크'].map(x => `<li>${checkSVG(t.main)}<span>${x}</span></li>`).join('')}</ul></div>
   </div>`;
 }
 function qcta(t) {
   return `<div class="msg">
-    <h1 class="mbig2">몇 개 맞혔나요?</h1>
-    <p class="ctxt">남편이랑 같이 풀어 보고,<br><b>둘이 각각 몇 개 맞혔는지</b><br>댓글로 남겨 주세요 💬</p>
-    <div class="score"><div><span>나</span><em>___ 개</em></div><div><span>남편</span><em>___ 개</em></div></div>
-    <div class="ckfoot qf"><span class="save">저장하기</span><span class="nextp">남편에게 공유하기 →</span></div>
+    <h1 class="mbig2">우리 남편은<br><span class="mark">잘 알고 있을까?</span></h1>
+    <p class="ctxt">이 게시물을 남편에게 공유하고<br><b>함께 풀어 보세요.</b></p>
+    <div class="guide"><div>${checkSVG(t.main)}<span>남편에게 이 게시물 보내기</span></div><div>${checkSVG(t.main)}<span>A·B 중 각자 골라 보기</span></div><div>${checkSVG(t.main)}<span>우리 집 영양제 같이 점검하기</span></div></div>
+    <div class="ckfoot qf"><span class="save">저장하기</span><span class="nextp">남편에게 공유하기 💌</span></div>
     <p class="disc">※ 영양제는 개인 상태에 따라 달라요.<br>복용 전 의료진과 상담하세요.</p>
   </div>`;
 }
@@ -280,6 +279,11 @@ h1{text-align:center;font-size:76px;font-weight:900;margin-top:26px;line-height:
 .score span{font-size:34px;font-weight:900;color:${t.main}}
 .score em{font-style:normal;font-size:64px;font-weight:900}
 .ckfoot.qf{margin-top:60px}
+.guide{margin-top:46px;background:${t.light};border-radius:32px;padding:30px 50px;display:flex;flex-direction:column;gap:16px;text-align:left}
+.guide div{display:flex;align-items:center;gap:16px;font-size:40px;font-weight:700}
+.guide svg{width:44px;height:44px;flex:none}
+.mbig2{line-height:1.3}
+.guide + .ckfoot.qf{margin-top:44px}
 .disc{margin-top:44px;font-size:30px;color:#999;line-height:1.5}
 /* cover */
 .cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
