@@ -62,7 +62,7 @@ const decks = {
     { type: 'quiz', q: 6, title: '다낭성난소증후군일 때', opts: ['이노시톨 상담', '남들 따라 먹기'], ans: 0, lines: ['이노시톨은 **인슐린 작용**에 관여해<br>고려해 볼 수 있어요.', '**내 상태에 맞는지** 의료진과<br>상담 후 결정해요.'] },
     { type: 'quiz', q: 7, title: '코큐텐을 고민할 때', opts: ['누구나 필수', '내 상황 따라'], ans: 1, lines: ['세포의 에너지 공장인<br>**미토콘드리아**에 필요한 성분이에요.', '**난소기능 저하**로 시험관을 준비한다면<br>상담 후 고려해요.'] },
     { type: 'quiz', q: 8, title: 'DHEA 후기를 봤을 때', opts: ['주치의 상담', '일단 직구'], ans: 0, lines: ['DHEA는 몸에서 **남성호르몬 등으로**<br>**바뀌는** 호르몬 성분이에요.', '효과 근거도 부족해서<br>**임의 복용은 피해요.**'] },
-    { type: 'quiz', q: 9, husband: true, title: '남편이 헬스 보충제를 먹는다면', opts: ['성분 확인', '그대로 먹기'], ans: 0, lines: ['**남성호르몬·스테로이드** 성분은<br>정자를 크게 줄일 수 있어요.', '<b class="hl">고환 온도를 올리는 운동</b>도 피해요.<br><small>오래 타는 자전거·스피닝 · 핫요가<br>운동 후 사우나 · 꽉 끼는 운동복</small>'] },
+    { type: 'quiz', q: 9, husband: true, tight: true, title: '남편이 헬스 보충제를 먹는다면', opts: ['성분 확인', '그대로 먹기'], ans: 0, lines: ['**남성호르몬·스테로이드** 성분은<br>정자를 크게 줄일 수 있어요.', '<b class="hl">고환 온도를 올리는 운동</b>도 피해요.<br><small>오래 타는 자전거·스피닝 · 핫요가<br>운동 후 사우나 · 꽉 끼는 운동복</small>', '운동은 <b class="hl">적당히</b>가 좋아요.<br>**과한 고강도 운동**은 정자에 부담이 될 수 있어요.'] },
     { type: 'msg' },
     { type: 'qcta' },
   ],
@@ -106,7 +106,7 @@ function quiz(card, t) {
     <div class="olab">${'AB'[k]}</div><div class="otext">${o}</div>
     ${k === card.ans ? `<div class="obadge">${checkSVG('#fff')}고수의 선택</div>` : `<div class="oicon">${xSVG}</div>`}
   </div>`).join('')}</div>
-  <div class="qexp"><div class="qbox"><div class="qwhy">왜 그럴까요?</div>${card.lines.map(l => `<p>${md(l)}</p>`).join('')}</div></div>`;
+  <div class="qexp${card.tight ? ' tight' : ''}"><div class="qbox"><div class="qwhy">왜 그럴까요?</div>${card.lines.map(l => `<p>${md(l)}</p>`).join('')}</div></div>`;
 }
 function qcover(t) {
   return `<div class="cover">
@@ -285,6 +285,9 @@ h1{text-align:center;font-size:76px;font-weight:900;margin-top:26px;line-height:
 .mbig2{line-height:1.3}
 .guide + .ckfoot.qf{margin-top:44px}
 .disc{margin-top:44px;font-size:30px;color:#999;line-height:1.5}
+.qexp.tight p{font-size:36px;line-height:1.45}
+.qexp.tight .qbox{gap:16px;padding:24px 26px 26px}
+.qexp.tight small{font-size:28px}
 /* cover */
 .cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .cbrand{font-size:36px;font-weight:700;color:#888;border-bottom:3px solid ${t.mid};padding-bottom:6px}
